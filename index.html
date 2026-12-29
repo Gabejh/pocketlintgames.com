@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Pocket Lint Games</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Pocket Lint Games makes small VR games. Our first one is in the works.">
+<meta name="description" content="Pocket Lint Games makes small VR games. First up is Pawn Shot, multiplayer chess where you fight for every capture in first person.">
 <meta name="theme-color" content="#0c4a3e">
 <meta property="og:title" content="Pocket Lint Games">
-<meta property="og:description" content="We make small VR games. Our first one is in the works.">
+<meta property="og:description" content="We make small VR games. First up is Pawn Shot, chess where you fight for every capture.">
 <meta property="og:url" content="https://pocketlintgames.com/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -17,18 +17,22 @@
 
 <header>
   <a class="brand" href="./"><img src="icon.svg" width="72" height="72" alt=""><span>pocket lint <b>games</b></span></a>
-  <a href="#contact">Contact</a>
+  <nav><a href="#pawn-shot">Pawn Shot</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
   <section class="top">
     <h1>We make small VR games.</h1>
-    <p>The plan is a new one every month.</p>
+    <p>First up is Pawn Shot. After that, the plan is a new one every month.</p>
     <div class="lint">
+      <a id="pawn" href="#pawn-shot" aria-label="Go to Pawn Shot">
+        <svg viewBox="-40 -122 80 122" aria-hidden="true"><path fill="#ffc247" d="M-34 0V-12Q-34 -19 -26 -19Q-13 -34 -12 -64H12Q13 -34 26 -19Q34 -19 34 -12V0ZM-22 -72H22V-61H-22ZM24 -92A24 24 0 0 1 -24 -92A24 24 0 0 1 24 -92Z"/><g fill="#0c4a3e"><path d="M-15 -95L-3 -89A6.7 6.7 0 0 1 -15 -95ZM15 -95L3 -89A6.7 6.7 0 0 0 15 -95Z"/></g></svg>
+      </a>
       <button id="lint" type="button" aria-label="Poke the lint">
         <svg viewBox="-104 -104 208 208" aria-hidden="true">
           <path fill="#fff1d6" d="M84 0A32.2 32.2 0 0 1 68 49.4A32.2 32.2 0 0 1 26 79.9A32.2 32.2 0 0 1 -26 79.9A32.2 32.2 0 0 1 -68 49.4A32.2 32.2 0 0 1 -84 0A32.2 32.2 0 0 1 -68 -49.4A32.2 32.2 0 0 1 -26 -79.9A32.2 32.2 0 0 1 26 -79.9A32.2 32.2 0 0 1 68 -49.4A32.2 32.2 0 0 1 84 0Z"/>
-          <g id="eyes" fill="#0c4a3e"><ellipse cx="-28" cy="-16" rx="14" ry="14"/><ellipse cx="28" cy="-16" rx="14" ry="14"/></g>
+          <g id="visor"><path d="M-88 -22H88V-8H-88Z" fill="#05261f"/><rect x="-62" y="-46" width="124" height="60" rx="20" fill="#05261f"/><path d="M-40 -38H18" stroke="#ff7f32" stroke-width="6" stroke-linecap="round"/></g>
+          <g id="eyes"><ellipse cx="-28" cy="-16" rx="14" ry="14"/><ellipse cx="28" cy="-16" rx="14" ry="14"/></g>
         </svg>
       </button>
     </div>
@@ -43,21 +47,33 @@
       <button type="button" class="d" data-key="down" aria-label="Down"></button>
     </div>
     <div>
-      <h2>Nothing in here yet.</h2>
-      <p>Our first game is in the works. It’ll turn up in this pocket when it’s ready.</p>
+      <h2>These buttons work.</h2>
+      <p>The lint does what you tell it, mostly.</p>
     </div>
     <div class="ab" role="group" aria-label="Lint tricks">
-      <button type="button" class="b" data-key="spin" aria-label="Spin"></button>
+      <button type="button" class="b" data-key="visor" aria-label="Headset on or off"></button>
       <button type="button" class="a" data-key="jump" aria-label="Jump"></button>
     </div>
   </section>
   <svg class="point" viewBox="0 0 1240 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1240V8Q1240 44 1180 58L690 160Q620 176 550 160L60 58Q0 44 0 8Z"/></svg>
 
-  <section class="mail" id="contact">
-    <a href="mailto:hello@pocketlintgames.com">hello@pocketlintgames.com</a>
-    <p>Questions, press, bugs. It all goes to the same inbox.</p>
-  </section>
 </main>
+
+<section class="game" id="pawn-shot">
+  <div class="say">
+    <h2>Pawn Shot</h2>
+    <div>
+      <p>Multiplayer chess in VR. When one piece goes to take another, the two of you fight it out in first person, as those pieces.</p>
+      <p class="score" id="score" aria-live="polite">In development now. Go on, knock one over.</p>
+    </div>
+  </div>
+  <svg id="board" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A chessboard seen from pawn height"></svg>
+</section>
+
+<section class="mail" id="contact">
+  <a href="mailto:hello@pocketlintgames.com">hello@pocketlintgames.com</a>
+  <p>Questions, press, bugs. It all goes to the same inbox.</p>
+</section>
 
 <footer>
   <span>© 2026 Pocket Lint Games LLC</span>
@@ -65,5 +81,6 @@
 </footer>
 
 <script src="lint.js"></script>
+<script src="pawnshot.js"></script>
 </body>
 </html>

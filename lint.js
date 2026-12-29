@@ -2,12 +2,13 @@
 {
   const lint = document.getElementById('lint');
   const eyes = document.getElementById('eyes');
+  const pawn = document.getElementById('pawn');
   const track = lint.parentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const PEEK = 0.68; // how much of the lint shows when it's resting
   const held = new Set();
-  let x = 0.7, vx = 0, y = PEEK, vy = 0, turn = 0, spinTo = 0;
+  let x = 0.7, vx = 0, y = PEEK, vy = 0;
   let hideUntil = 0, look = { x: 0, y: 0 }, blinkAt = 2500, last = 0, running = false;
 
   const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
@@ -15,7 +16,9 @@
   function draw(now) {
     const size = lint.offsetWidth;
     const room = track.offsetWidth - size;
-    lint.style.transform = `translate(${x * room}px, ${-y * size}px) rotate(${turn}deg)`;
+    lint.style.transform = `translate(${x * room}px, ${-y * size}px)`;
+    const gap = Math.abs(x * room + size / 2 - pawn.offsetLeft - pawn.offsetWidth / 2);
+    pawn.classList.toggle('bumped', y > 0.3 && gap < size * 0.55);
     const blink = !calm && now > blinkAt && now < blinkAt + 130;
     if (now > blinkAt + 130) blinkAt = now + 2000 + Math.random() * 3500;
     eyes.setAttribute('transform', `translate(${look.x} ${look.y + (blink ? -14.4 : 0)}) scale(1 ${blink ? 0.1 : 1})`);
@@ -39,14 +42,13 @@
       y += (rest - y) * Math.min(1, dt * 13);
     }
 
-    turn += (spinTo - turn) * Math.min(1, dt * 7);
     if (push) look = { x: push * 9, y: 0 };
     draw(now);
     if (running) requestAnimationFrame(step);
   }
 
   const jump = () => { if (vy === 0 && y > 0.4) vy = 2.3; };
-  const spin = () => { spinTo += 360; };
+  const visor = () => lint.classList.toggle('bare');
 
   function poke() {
     hideUntil = performance.now() + 420;
@@ -57,7 +59,7 @@
 
   for (const b of document.querySelectorAll('[data-key]')) {
     const key = b.dataset.key;
-    const on = () => { b.classList.add('down'); key === 'jump' ? jump() : key === 'spin' ? spin() : held.add(key); };
+    const on = () => { b.classList.add('down'); key === 'jump' ? jump() : key === 'visor' ? visor() : held.add(key); };
     const off = () => { b.classList.remove('down'); held.delete(key); };
     b.addEventListener('pointerdown', on);
     for (const e of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) b.addEventListener(e, off);

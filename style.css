@@ -10,6 +10,7 @@
   --deep: #05261f;
   --orange: #ff7f32;
   --cream: #fff1d6;
+  --yellow: #ffc247;
   --gap: clamp(8px, 1vw, 14px);
   --side: max(5vw, 16px);
   --lint: clamp(150px, 21vw, 290px);
@@ -32,7 +33,7 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 2p
 a:hover { color: var(--orange); }
 :focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; border-radius: 4px; }
 
-header, main, footer {
+header, main, footer, .say, .mail {
   width: min(100% - 2 * var(--side), 1240px);
   margin-inline: auto;
 }
@@ -40,9 +41,11 @@ header, main, footer {
 header { display: flex; justify-content: space-between; align-items: center; padding-block: 24px; }
 .brand { display: flex; align-items: center; gap: 4px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; text-decoration: none; }
 .brand:hover { color: inherit; }
-.brand img { margin-left: -16px; }
+.brand img { margin: 0 -12px 0 -16px; }
 .brand b { display: block; margin-top: 3px; font-size: 15px; color: var(--orange); }
-header a { padding-block: 10px; font-weight: 500; }
+header a { padding-block: 10px; font-weight: 500; white-space: nowrap; }
+
+nav { display: flex; gap: 24px; }
 
 /* Above the pocket */
 .top { position: relative; padding: clamp(20px, 3.5vh, 44px) 0 calc(var(--lint) * 0.74); overflow-x: clip; }
@@ -72,10 +75,26 @@ h1 { font-size: clamp(44px, 7vw, 98px); }
   transform: translate(58vw, -68%);
   -webkit-tap-highlight-color: transparent;
 }
+.lint a {
+  position: absolute;
+  left: 9%;
+  bottom: 0;
+  width: calc(var(--lint) * 0.5);
+  padding: 0;
+  pointer-events: auto;
+  transform: translateY(34%);
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.lint a:hover, .lint a.bumped { transform: translateY(12%); }
+#visor { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+#eyes { fill: var(--cream); transition: fill 0.15s; }
+.bare #visor { transform: translateY(-40px); }
+.bare #eyes { fill: var(--green); }
 .lint svg { display: block; width: 100%; height: 100%; }
 
 /* The pocket */
-.hem { height: clamp(36px, 5vw, 64px); margin-top: var(--gap); background: var(--orange); }
+.hem { display: grid; align-content: space-between; height: clamp(36px, 5vw, 64px); margin-top: var(--gap); padding-block: 8px; background: var(--orange); }
+.hem::before, .hem::after { content: ""; height: 3px; background: repeating-linear-gradient(90deg, #ffc08f 0 14px, transparent 14px 24px); }
 .pocket {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -108,7 +127,26 @@ h1 { font-size: clamp(44px, 7vw, 98px); }
 .ab .a { right: 0; top: 0; }
 .ab .b { left: 0; bottom: 0; }
 
-/* Below the pocket */
+/* Pawn Shot. The pocket's tip hangs over the top of it. */
+main:has(.pocket) { position: relative; z-index: 1; }
+.game { margin-top: calc(clamp(70px, 13vw, 170px) * -0.62); padding-top: calc(clamp(70px, 13vw, 170px) * 0.62 + clamp(32px, 5vw, 72px)); background: var(--yellow); color: var(--deep); overflow: hidden; }
+.say { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px clamp(28px, 5vw, 80px); align-items: end; }
+.say h2 { font-size: clamp(60px, 10.5vw, 150px); line-height: 0.86; color: var(--green); }
+.say p { max-width: 30em; font-size: clamp(18px, 1.6vw, 21px); }
+.say .score { margin-top: 10px; font-weight: 700; }
+#board { display: block; width: 100%; height: clamp(400px, 50vw, 760px); margin-top: -24px; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.piece { cursor: crosshair; outline: none; transition: transform 0.45s cubic-bezier(0.4, 0, 0.9, 0.6), opacity 0.15s 0.4s; -webkit-tap-highlight-color: transparent; }
+.piece:focus-visible path:first-child { stroke: var(--cream); stroke-width: 5; }
+.piece.out { transform: rotate(var(--fall)); opacity: 0; pointer-events: none; }
+.shadow { transition: opacity 0.2s; }
+.hit .shadow { opacity: 0; }
+.bob { animation: bob 1.5s var(--d) ease-in-out infinite; }
+.burst { opacity: 0; pointer-events: none; }
+.hit .burst { animation: burst 0.3s; }
+@keyframes bob { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg) translateY(-4px); } }
+@keyframes burst { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Contact */
 .mail { padding-block: clamp(48px, 7vw, 100px); }
 .mail a { font-size: clamp(18px, 6.2vw, 66px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; text-decoration-thickness: 0.07em; }
 .mail p { margin-top: 14px; }
@@ -124,4 +162,15 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .pocket { display: flex; flex-wrap: wrap; justify-content: space-between; padding-top: 28px; gap: 32px 8px; }
   .pocket div:has(h2) { flex: 0 0 100%; order: 1; }
   .pad, .ab { flex: none; }
+  .say { grid-template-columns: minmax(0, 1fr); }
+  nav { gap: 16px; font-size: 16px; }
+}
+
+@media (max-width: 460px) {
+  nav a:first-child { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob, .hit .burst { animation: none; }
+  .piece, .lint a, #visor { transition: none; }
 }
